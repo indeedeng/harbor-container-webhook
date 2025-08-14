@@ -2,6 +2,8 @@ kind: ClusterRole
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: {{ include "harbor-container-webhook.fullname" . }}
+  labels:
+    {{- include "harbor-container-webhook.labels" . | nindent 4 }}
 rules:
   - apiGroups: [""]
     resources:
@@ -22,6 +24,8 @@ kind: ClusterRoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: {{ include "harbor-container-webhook.fullname" . }}
+  labels:
+    {{- include "harbor-container-webhook.labels" . | nindent 4 }}
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
